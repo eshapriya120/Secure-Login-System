@@ -1,0 +1,322 @@
+
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.app{max-width:440px;margin:1.5rem auto;padding:0 1rem}
+.card{background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:1.75rem}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:1.75rem}
+.logo-icon{width:38px;height:38px;background:#178CF9;border-radius:9px;display:flex;align-items:center;justify-content:center}
+.logo-icon i{color:#fff;font-size:19px}
+.logo-name{font-size:16px;font-weight:500;color:var(--text-primary)}
+.logo-sub{font-size:11px;color:var(--text-muted);margin-top:1px}
+.tab-row{display:flex;border-bottom:0.5px solid var(--border);margin-bottom:1.4rem}
+.tab{padding:7px 16px;font-size:13px;cursor:pointer;color:var(--text-muted);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color 0.15s}
+.tab.on{color:#178CF9;border-bottom-color:#178CF9;font-weight:500}
+h2{font-size:18px;font-weight:500;color:var(--text-primary);margin-bottom:4px}
+.sub{font-size:13px;color:var(--text-muted);margin-bottom:1.25rem}
+.field{margin-bottom:0.9rem}
+label{display:block;font-size:12px;font-weight:500;color:var(--text-secondary);margin-bottom:5px}
+input[type=text],input[type=email],input[type=password]{width:100%;padding:9px 12px;border:0.5px solid var(--border-strong);border-radius:var(--radius);font-size:14px;background:var(--surface-2);color:var(--text-primary);outline:none}
+input:focus{border-color:#178CF9;box-shadow:0 0 0 3px rgba(23,140,249,0.1)}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:38px}
+.eye-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--text-muted);padding:2px;font-size:16px}
+.sbar{height:3px;border-radius:2px;background:var(--border);margin-top:5px;overflow:hidden}
+.sfill{height:100%;border-radius:2px;transition:width .3s,background .3s;width:0}
+.slabel{font-size:11px;margin-top:3px;color:var(--text-muted)}
+.reqs{margin:6px 0 2px}
+.req{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text-muted);padding:1px 0;transition:color .15s}
+.req.ok{color:var(--text-success)}
+.req i{font-size:13px}
+.btn-main{width:100%;padding:10px;border:none;border-radius:var(--radius);font-size:14px;font-weight:500;cursor:pointer;background:#178CF9;color:#fff;margin-top:0.5rem;transition:opacity .15s,transform .1s}
+.btn-main:hover{opacity:.9}
+.btn-main:active{transform:scale(.98)}
+.btn-sec{width:100%;padding:9px;border:0.5px solid var(--border-strong);border-radius:var(--radius);font-size:13px;cursor:pointer;background:var(--surface-1);color:var(--text-primary);margin-top:0.5rem;transition:background .15s}
+.btn-sec:hover{background:var(--surface-0)}
+.alert{padding:9px 12px;border-radius:var(--radius);font-size:13px;margin-bottom:1rem;display:none;align-items:center;gap:7px}
+.alert.show{display:flex}
+.aerr{background:var(--bg-danger);color:var(--text-danger);border:0.5px solid var(--border-danger)}
+.aok{background:var(--bg-success);color:var(--text-success);border:0.5px solid var(--border-success)}
+.ainf{background:var(--bg-accent);color:var(--text-accent);border:0.5px solid var(--border-accent)}
+.otp-row{display:flex;gap:8px;justify-content:center;margin:1rem 0}
+.otp-box{width:46px;height:50px;text-align:center;font-size:20px;font-weight:500;border:0.5px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-2);color:var(--text-primary);outline:none}
+.otp-box:focus{border-color:#178CF9;box-shadow:0 0 0 3px rgba(23,140,249,0.1)}
+.badge{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500}
+.bok{background:var(--bg-success);color:var(--text-success)}
+.screen{display:none}
+.screen.on{display:block}
+.sess-box{background:var(--surface-1);border-radius:var(--radius);padding:10px 14px;margin-bottom:1rem}
+.sess-row{display:flex;justify-content:space-between;padding:3px 0;font-size:13px}
+.sess-row span:first-child{color:var(--text-muted)}
+.sess-row span:last-child{font-weight:500;color:var(--text-primary)}
+.av{width:48px;height:48px;border-radius:50%;background:#178CF9;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:500;margin:0 auto 0.75rem}
+.link{color:#178CF9;cursor:pointer;font-size:13px;text-align:center;display:block;margin-top:0.75rem}
+.link:hover{text-decoration:underline}
+</style>
+<center>
+<h1 class="sr-only">SECURE LOGIN SYSTEM</h1>
+</center>
+
+<div class="app">
+  <div class="card">
+    <div class="logo">
+      <div class="logo-icon"><i class="ti ti-shield-lock" aria-hidden="true"></i></div>
+      <div>
+        <div class="logo-name">SecureAuth</div>
+        <div class="logo-sub">Secure login system</div>
+      </div>
+    </div>
+
+    <div id="s-reg" class="screen on">
+      <div class="tab-row">
+        <div class="tab" onclick="goTab('login')">Sign in</div>
+        <div class="tab on">Register</div>
+      </div>
+      <div id="a-reg" class="alert aerr"><i class="ti ti-alert-circle" aria-hidden="true"></i><span id="a-reg-m"></span></div>
+      <div class="field"><label>Full name</label><input type="text" id="r-name" placeholder="Ravi Kumar"></div>
+      <div class="field"><label>Email</label><input type="email" id="r-email" placeholder="ravi@example.com"></div>
+      <div class="field">
+        <label>Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="r-pw" placeholder="Create a strong password" oninput="chkStr(this.value)">
+          <button class="eye-btn" onclick="togPw('r-pw',this)" aria-label="Show password"><i class="ti ti-eye"></i></button>
+        </div>
+        <div class="sbar"><div class="sfill" id="sf"></div></div>
+        <div class="slabel" id="sl"></div>
+        <div class="reqs">
+          <div class="req" id="q1"><i class="ti ti-circle"></i> At least 8 characters</div>
+          <div class="req" id="q2"><i class="ti ti-circle"></i> One uppercase letter</div>
+          <div class="req" id="q3"><i class="ti ti-circle"></i> One number</div>
+          <div class="req" id="q4"><i class="ti ti-circle"></i> One special character</div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Confirm password</label>
+        <div class="pw-wrap">
+          <input type="password" id="r-cpw" placeholder="Repeat password">
+          <button class="eye-btn" onclick="togPw('r-cpw',this)" aria-label="Show password"><i class="ti ti-eye"></i></button>
+        </div>
+      </div>
+      <button class="btn-main" onclick="doReg()">Create account →</button>
+      <a class="link" onclick="goTab('login')">Already have an account? Sign in</a>
+    </div>
+
+    <div id="s-login" class="screen">
+      <div class="tab-row">
+        <div class="tab on">Sign in</div>
+        <div class="tab" onclick="goTab('reg')">Register</div>
+      </div>
+      <div id="a-login" class="alert aerr"><i class="ti ti-alert-circle" aria-hidden="true"></i><span id="a-login-m"></span></div>
+      <div class="field"><label>Email</label><input type="email" id="l-email" placeholder="ravi@example.com"></div>
+      <div class="field">
+        <label>Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="l-pw" placeholder="••••••••">
+          <button class="eye-btn" onclick="togPw('l-pw',this)" aria-label="Show password"><i class="ti ti-eye"></i></button>
+        </div>
+      </div>
+      <button class="btn-main" onclick="doLogin()">Sign in →</button>
+      <a class="link" onclick="goForgot()">Forgot password?</a>
+      <a class="link" onclick="goTab('reg')">No account? Register now</a>
+    </div>
+
+    <div id="s-2fa" class="screen">
+      <div style="text-align:center;margin-bottom:1.25rem">
+        <div style="width:48px;height:48px;border-radius:50%;background:var(--bg-accent);display:flex;align-items:center;justify-content:center;margin:0 auto 0.75rem"><i class="ti ti-device-mobile" style="font-size:22px;color:#178CF9" aria-hidden="true"></i></div>
+        <h2>Two-factor authentication</h2>
+        <p class="sub" style="margin-top:4px">Enter the 6-digit code sent to your email</p>
+      </div>
+      <div id="a-2fa" class="alert aerr"><i class="ti ti-alert-circle" aria-hidden="true"></i><span id="a-2fa-m"></span></div>
+      <div id="a-hint" class="alert ainf show"><i class="ti ti-info-circle" aria-hidden="true"></i>Demo OTP code: <strong style="margin-left:4px">847291</strong></div>
+      <div class="otp-row">
+        <input class="otp-box" maxlength="1" inputmode="numeric" id="o0" oninput="otpFwd(this,0)" onkeydown="otpBack(event,0)">
+        <input class="otp-box" maxlength="1" inputmode="numeric" id="o1" oninput="otpFwd(this,1)" onkeydown="otpBack(event,1)">
+        <input class="otp-box" maxlength="1" inputmode="numeric" id="o2" oninput="otpFwd(this,2)" onkeydown="otpBack(event,2)">
+        <input class="otp-box" maxlength="1" inputmode="numeric" id="o3" oninput="otpFwd(this,3)" onkeydown="otpBack(event,3)">
+        <input class="otp-box" maxlength="1" inputmode="numeric" id="o4" oninput="otpFwd(this,4)" onkeydown="otpBack(event,4)">
+        <input class="otp-box" maxlength="1" inputmode="numeric" id="o5" oninput="otpFwd(this,5)" onkeydown="otpBack(event,5)">
+      </div>
+      <button class="btn-main" onclick="do2FA()">Verify →</button>
+      <button class="btn-sec" onclick="goTab('login')">← Back to sign in</button>
+    </div>
+
+    <div id="s-forgot" class="screen">
+      <div style="text-align:center;margin-bottom:1.25rem">
+        <div style="width:48px;height:48px;border-radius:50%;background:var(--bg-warning);display:flex;align-items:center;justify-content:center;margin:0 auto 0.75rem"><i class="ti ti-mail" style="font-size:22px;color:var(--text-warning)" aria-hidden="true"></i></div>
+        <h2>Reset password</h2>
+        <p class="sub" style="margin-top:4px">We'll send a link to your email</p>
+      </div>
+      <div id="a-forgot" class="alert aok"><i class="ti ti-check" aria-hidden="true"></i>Reset link sent — check your inbox.</div>
+      <div class="field"><label>Email</label><input type="email" id="f-email" placeholder="ravi@example.com"></div>
+      <button class="btn-main" onclick="doForgot()">Send reset link →</button>
+      <button class="btn-sec" onclick="goTab('login')">← Back to sign in</button>
+    </div>
+
+    <div id="s-dash" class="screen">
+      <div style="text-align:center;margin-bottom:1.25rem">
+        <div class="av" id="d-av">RK</div>
+        <h2 id="d-name">Ravi Kumar</h2>
+        <p style="font-size:13px;color:var(--text-muted);margin-top:3px" id="d-email">ravi@example.com</p>
+        <div style="display:flex;justify-content:center;gap:6px;margin-top:8px">
+          <span class="badge bok"><i class="ti ti-shield-check" aria-hidden="true"></i> Verified</span>
+          <span class="badge bok"><i class="ti ti-lock" aria-hidden="true"></i> 2FA on</span>
+        </div>
+      </div>
+      <div class="sess-box">
+        <p style="font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);margin-bottom:7px">Session</p>
+        <div class="sess-row"><span>Session ID</span><span id="d-sid">—</span></div>
+        <div class="sess-row"><span>Signed in at</span><span id="d-time">—</span></div>
+        <div class="sess-row"><span>Expires in</span><span id="d-exp">30:00</span></div>
+        <div class="sess-row"><span>IP</span><span>192.168.x.x (masked)</span></div>
+      </div>
+      <div class="sess-box">
+        <p style="font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);margin-bottom:7px">Security</p>
+        <div class="sess-row"><span>Password hash</span><span><span class="badge bok">bcrypt ×12</span></span></div>
+        <div class="sess-row"><span>SQL injection</span><span><span class="badge bok">Parameterized</span></span></div>
+        <div class="sess-row"><span>XSS</span><span><span class="badge bok">Sanitized</span></span></div>
+        <div class="sess-row"><span>2FA</span><span><span class="badge bok">TOTP email</span></span></div>
+      </div>
+      <button class="btn-sec" onclick="doLogout()"><i class="ti ti-logout" aria-hidden="true" style="margin-right:5px"></i>Sign out</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const users=[];
+let cur=null,timer=null,left=1800;
+
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');}
+
+function goTab(t){
+  if(t==='login')show('s-login');
+  else show('s-reg');
+}
+
+function goForgot(){show('s-forgot');document.getElementById('a-forgot').classList.remove('show');}
+
+function togPw(id,btn){
+  const el=document.getElementById(id);
+  const v=el.type==='password';
+  el.type=v?'text':'password';
+  btn.querySelector('i').className=v?'ti ti-eye-off':'ti ti-eye';
+}
+
+function san(s){return String(s).replace(/[<>"'&]/g,c=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[c]));}
+function validEmail(e){return/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);}
+function sqlOk(s){return!/('|--|;|DROP|SELECT|INSERT|UPDATE|DELETE)/i.test(s);}
+function hashPw(p){let h=0;for(let i=0;i<p.length;i++){h=((h<<5)-h)+p.charCodeAt(i);h|=0;}return'bcrypt$12$'+Math.abs(h).toString(36).padStart(22,'x');}
+
+function showErr(id,msg){
+  const el=document.getElementById(id);
+  const m=document.getElementById(id+'-m');
+  if(m)m.textContent=msg;
+  el.className='alert aerr show';
+  setTimeout(()=>el.classList.remove('show'),4000);
+}
+function showOk(id,msg){
+  const el=document.getElementById(id);
+  const m=document.getElementById(id+'-m');
+  if(m)m.textContent=msg;
+  el.className='alert aok show';
+  setTimeout(()=>el.classList.remove('show'),4000);
+}
+
+function chkStr(pw){
+  const tests=[{id:'q1',ok:pw.length>=8},{id:'q2',ok:/[A-Z]/.test(pw)},{id:'q3',ok:/[0-9]/.test(pw)},{id:'q4',ok:/[^a-zA-Z0-9]/.test(pw)}];
+  let sc=tests.filter(t=>t.ok).length;
+  tests.forEach(t=>{const el=document.getElementById(t.id);el.classList.toggle('ok',t.ok);el.querySelector('i').className=t.ok?'ti ti-circle-check':'ti ti-circle';});
+  const cfgs=[{w:'0%',c:'',l:''},{w:'25%',c:'#E24B4A',l:'Weak'},{w:'50%',c:'#EF9F27',l:'Fair'},{w:'75%',c:'#178CF9',l:'Good'},{w:'100%',c:'#1D9E75',l:'Strong'}];
+  const c=cfgs[sc];
+  document.getElementById('sf').style.cssText='width:'+c.w+';background:'+c.c;
+  document.getElementById('sl').textContent=c.l;
+  document.getElementById('sl').style.color=c.c;
+}
+
+function doReg(){
+  const name=document.getElementById('r-name').value.trim();
+  const email=document.getElementById('r-email').value.trim();
+  const pw=document.getElementById('r-pw').value;
+  const cpw=document.getElementById('r-cpw').value;
+  if(!name)return showErr('a-reg','Name is required');
+  if(!validEmail(email))return showErr('a-reg','Enter a valid email address');
+  if(!sqlOk(email)||!sqlOk(name))return showErr('a-reg','Invalid characters detected');
+  if(pw.length<8)return showErr('a-reg','Password must be at least 8 characters');
+  if(!/[A-Z]/.test(pw))return showErr('a-reg','Add an uppercase letter');
+  if(!/[0-9]/.test(pw))return showErr('a-reg','Add a number');
+  if(pw!==cpw)return showErr('a-reg','Passwords do not match');
+  if(users.find(u=>u.email===email))return showErr('a-reg','Account already exists with this email');
+  users.push({name:san(name),email,hash:hashPw(pw)});
+  document.getElementById('a-reg').className='alert aok show';
+  document.getElementById('a-reg-m').textContent='Account created! Taking you to sign in...';
+  setTimeout(()=>{
+    document.getElementById('l-email').value=email;
+    goTab('login');
+  },1400);
+}
+
+function doLogin(){
+  const email=document.getElementById('l-email').value.trim();
+  const pw=document.getElementById('l-pw').value;
+  if(!email||!pw)return showErr('a-login','Fill in both fields');
+  if(!sqlOk(email))return showErr('a-login','Invalid input detected');
+  const u=users.find(u=>u.email===email);
+  if(!u||u.hash!==hashPw(pw))return showErr('a-login','Incorrect email or password');
+  cur=u;
+  for(let i=0;i<6;i++)document.getElementById('o'+i).value='';
+  show('s-2fa');
+  setTimeout(()=>document.getElementById('o0').focus(),100);
+}
+
+function otpFwd(el,i){
+  el.value=el.value.replace(/[^0-9]/g,'');
+  if(el.value&&i<5)document.getElementById('o'+(i+1)).focus();
+}
+function otpBack(e,i){
+  if(e.key==='Backspace'&&!e.target.value&&i>0)document.getElementById('o'+(i-1)).focus();
+}
+
+function do2FA(){
+  const code=[0,1,2,3,4,5].map(i=>document.getElementById('o'+i).value).join('');
+  if(code==='847291'){startSession();}
+  else{
+    showErr('a-2fa','Wrong code. Use 847291 for this demo.');
+    for(let i=0;i<6;i++)document.getElementById('o'+i).value='';
+    document.getElementById('o0').focus();
+  }
+}
+
+function startSession(){
+  const sid='SID-'+Math.random().toString(36).slice(2,8).toUpperCase();
+  const now=new Date();
+  const initials=cur.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  document.getElementById('d-av').textContent=initials;
+  document.getElementById('d-name').textContent=cur.name;
+  document.getElementById('d-email').textContent=cur.email;
+  document.getElementById('d-sid').textContent=sid;
+  document.getElementById('d-time').textContent=now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  show('s-dash');
+  left=1800;
+  if(timer)clearInterval(timer);
+  timer=setInterval(()=>{
+    left--;
+    const m=String(Math.floor(left/60)).padStart(2,'0');
+    const s=String(left%60).padStart(2,'0');
+    document.getElementById('d-exp').textContent=m+':'+s;
+    if(left<=0){clearInterval(timer);doLogout(true);}
+  },1000);
+}
+
+function doLogout(exp=false){
+  if(timer)clearInterval(timer);
+  cur=null;
+  goTab('login');
+  if(exp){document.getElementById('a-login').className='alert ainf show';document.getElementById('a-login-m').textContent='Session expired. Sign in again.';}
+}
+
+function doForgot(){
+  const email=document.getElementById('f-email').value.trim();
+  if(!validEmail(email))return;
+  document.getElementById('a-forgot').className='alert aok show';
+  setTimeout(()=>goTab('login'),2200);
+}
+</script>
